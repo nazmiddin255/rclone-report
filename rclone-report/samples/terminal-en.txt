@@ -1,0 +1,410 @@
+================================================================================
+# scenario: all_good_5_pairs    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Status: OK  (All good)
+
+ CLOUD                                    COMPUTER
+ gdrive (Google Drive, own Client ID)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ✔
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ✔
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ✔
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ✔
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ✔
+
+ Method        : bisync (two-way)
+ Timer         : enabled, next 16:43, every 15 min
+ Last sync     : success
+ Own Client ID : yes
+
+ Read-only: this tool changes nothing.
+
+================================================================================
+# scenario: cron_only    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Status: OK  (All good)
+
+ CLOUD       COMPUTER
+ gdrive (Google Drive, own Client ID)
+  └ Docs  ⇄  ~/Documents  ✔
+
+ Method        : bisync (two-way)
+ Timer         : cron: */30 * * * *, every 30 min
+ Last sync     : unknown
+ Own Client ID : yes
+
+ Read-only: this tool changes nothing.
+
+================================================================================
+# scenario: crypt_alias    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Status: OK  (All good)
+
+ CLOUD                            COMPUTER
+ gdrive (Google Drive, own Client ID)
+  └ Linux_Kompyuter/Documents  ⇄  ~/Documents  ✔
+ safe (crypt, wraps gdrive:enc)
+  └ no sync job uses it
+ docs (alias, wraps gdrive:Linux_Kompyuter/Documents)
+  └ no sync job uses it
+
+ Method        : bisync (two-way)
+ Timer         : enabled, next 16:43, every 15 min
+ Last sync     : success
+ Own Client ID : yes
+
+ Read-only: this tool changes nothing.
+
+================================================================================
+# scenario: empty_config    (exit code 2)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Status: NOT CONNECTED  (Not connected)
+
+ No cloud connected yet
+   The rclone config has no clouds yet
+
+ Next steps:
+  1. Install rclone: sudo apt install rclone
+  2. Create your own Google Client ID and Secret: https://rclone.org/drive/#making-your-own-client-id
+  3. Connect the cloud: rclone config
+
+================================================================================
+# scenario: encrypted_config    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Status: WARN  (Needs attention)
+
+ CLOUD                                    COMPUTER
+ gdrive (unknown)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ✔
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ✔
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ✔
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ✔
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ✔
+
+ Method    : bisync (two-way)
+ Timer     : enabled, next 16:43, every 15 min
+ Last sync : success
+
+ WARNINGS
+ ⚠ The rclone config is encrypted (password-protected), so its clouds cannot be
+   read. Sync jobs are still shown.
+
+ Read-only: this tool changes nothing.
+
+================================================================================
+# scenario: first_resync_missing    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Status: WARN  (Needs attention)
+
+ CLOUD                                    COMPUTER
+ gdrive (Google Drive, own Client ID)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ⚠
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ⚠
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ⚠
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ⚠
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ⚠
+
+ Method        : bisync (two-way)
+ Timer         : enabled, next 16:43, every 15 min
+ Last sync     : success
+ Own Client ID : yes
+
+ WARNINGS
+ ⚠ First sync (--resync) not done yet
+   → What to do: Run bisync once by hand with --resync.
+ ℹ Set the OAuth consent screen to "In production", otherwise the token can
+   expire after 7 days (invalid_grant).
+
+ Read-only: this tool changes nothing.
+
+================================================================================
+# scenario: invalid_grant    (exit code 1)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Status: PROBLEM  (Problem)
+
+ CLOUD                                    COMPUTER
+ gdrive (Google Drive, own Client ID)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ✔
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ✔
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ✔
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ✔
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ✔
+
+ Method        : bisync (two-way)
+ Timer         : enabled, next 16:43, every 15 min
+ Last sync     : failed
+ Own Client ID : yes
+
+ WARNINGS
+ ✘ Last sync failed
+     Failed to create file system for "gdrive:": couldn't fetch token: invalid…
+ ✘ The token expired or was revoked (invalid_grant).
+   → What to do: Run: rclone config reconnect gdrive:
+ ℹ Set the OAuth consent screen to "In production", otherwise the token can
+   expire after 7 days (invalid_grant).
+
+ Read-only: this tool changes nothing.
+
+================================================================================
+# scenario: local_folder_missing    (exit code 1)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Status: PROBLEM  (Problem)
+
+ CLOUD                                    COMPUTER
+ gdrive (Google Drive, own Client ID)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ✔
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ✔
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ✘
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ✔
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ✔
+
+ Method        : bisync (two-way)
+ Timer         : enabled, next 16:43, every 15 min
+ Last sync     : success
+ Own Client ID : yes
+
+ WARNINGS
+ ✘ Local folder is missing: ~/Videos
+   → What to do: Create the folder or fix the path in the sync job.
+ ℹ Set the OAuth consent screen to "In production", otherwise the token can
+   expire after 7 days (invalid_grant).
+
+ Read-only: this tool changes nothing.
+
+================================================================================
+# scenario: long_paths    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Status: OK  (All good)
+
+ CLOUD                                     COMPUTER
+ gdrive (Google Drive, own Client ID)
+  └ …/Contracts_and_Invoices            ⇄  …/Contracts_and_Invoices            ✔
+
+ Method        : bisync (two-way)
+ Timer         : enabled, next 17:00, every 1 h
+ Last sync     : success
+ Own Client ID : yes
+
+ Read-only: this tool changes nothing.
+
+================================================================================
+# scenario: no_config    (exit code 2)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Status: NOT CONNECTED  (Not connected)
+
+ No cloud connected yet
+   No rclone config file found
+
+ Next steps:
+  1. Install rclone: sudo apt install rclone
+  2. Create your own Google Client ID and Secret: https://rclone.org/drive/#making-your-own-client-id
+  3. Connect the cloud: rclone config
+
+================================================================================
+# scenario: one_pair    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Status: OK  (All good)
+
+ CLOUD                            COMPUTER
+ gdrive (Google Drive, own Client ID)
+  └ Linux_Kompyuter/Documents  ⇄  ~/Documents  ✔
+
+ Method        : bisync (two-way)
+ Timer         : enabled, next 16:43, every 15 min
+ Last sync     : success
+ Own Client ID : yes
+
+ Read-only: this tool changes nothing.
+
+================================================================================
+# scenario: rclone_missing    (exit code 2)
+================================================================================
+ RCLONE REPORT                                                            Linux
+ Status: PROBLEM  (Problem)
+
+ ✘ rclone is not installed
+   → Install it: sudo apt install rclone  (or https://rclone.org/install/)
+
+ Next steps:
+  1. Install rclone: sudo apt install rclone
+  2. Create your own Google Client ID and Secret: https://rclone.org/drive/#making-your-own-client-id
+  3. Connect the cloud: rclone config
+
+================================================================================
+# scenario: safety_abort    (exit code 1)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Status: PROBLEM  (Problem)
+
+ CLOUD                                    COMPUTER
+ gdrive (Google Drive, own Client ID)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ✔
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ✔
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ✔
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ✔
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ✔
+
+ Method        : bisync (two-way)
+ Timer         : enabled, next 16:43, every 15 min
+ Last sync     : failed
+ Own Client ID : yes
+
+ WARNINGS
+ ✘ Last sync failed
+     ERROR : Safety abort: too many deletes (>50%, 120 of 200)
+ ✘ bisync stopped itself to protect your files (too many deletes).
+   → What to do: Check what was deleted, then run bisync once by hand with
+   --resync.
+ ℹ Set the OAuth consent screen to "In production", otherwise the token can
+   expire after 7 days (invalid_grant).
+
+ Read-only: this tool changes nothing.
+
+================================================================================
+# scenario: shared_client_id    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Status: WARN  (Needs attention)
+
+ CLOUD                                    COMPUTER
+ gdrive (Google Drive, shared rclone key)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ✔
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ✔
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ✔
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ✔
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ✔
+
+ Method        : bisync (two-way)
+ Timer         : enabled, next 16:43, every 15 min
+ Last sync     : success
+ Own Client ID : no
+
+ WARNINGS
+ ⚠ No own Client ID found. The shared key may be slow.
+   → What to do: Create your own Client ID and Secret:
+   https://rclone.org/drive/#making-your-own-client-id
+
+ Read-only: this tool changes nothing.
+
+================================================================================
+# scenario: sync_copy_mount    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Status: OK  (All good)
+
+ CLOUD         COMPUTER
+ gdrive (Google Drive, own Client ID)
+  ├ /       →  ~/mnt/gdrive  ✔
+  └ Music   →  ~/Music       ✔
+ db (Dropbox)
+  └ Backup  ←  ~/Backup      ✔
+
+ • backup.service  (systemd, user)
+ Method    : copy (one-way, no deletes)
+ Timer     : enabled, next 12-05 00:00, every 1 day
+ Last sync : success
+
+ • gmount.service  (systemd, user)
+ Method        : mount (cloud as a folder)
+ Timer         : mounted now
+ Own Client ID : yes
+
+ • music.service  (systemd, user)
+ Method        : sync (one-way)
+ Timer         : enabled, next 17:00, every 1 h
+ Last sync     : success
+ Own Client ID : yes
+
+ Read-only: this tool changes nothing.
+
+================================================================================
+# scenario: timer_disabled    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Status: WARN  (Needs attention)
+
+ CLOUD                                    COMPUTER
+ gdrive (Google Drive, own Client ID)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ✔
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ✔
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ✔
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ✔
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ✔
+
+ Method        : bisync (two-way)
+ Timer         : disabled, every 15 min
+ Last sync     : success
+ Own Client ID : yes
+
+ WARNINGS
+ ⚠ The timer exists but is disabled.
+   → What to do: Enable it: systemctl --user enable --now rclone-bisync.timer
+ ℹ Set the OAuth consent screen to "In production", otherwise the token can
+   expire after 7 days (invalid_grant).
+
+ Read-only: this tool changes nothing.
+
+================================================================================
+# scenario: timer_missing    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Status: WARN  (Needs attention)
+
+ CLOUD                                    COMPUTER
+ gdrive (Google Drive, own Client ID)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ✔
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ✔
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ✔
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ✔
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ✔
+
+ Method        : bisync (two-way)
+ Timer         : No automatic sync, manual only
+ Last sync     : success
+ Own Client ID : yes
+
+ WARNINGS
+ ⚠ No timer: files sync only when you run the command yourself.
+   → What to do: This is fine if you sync by hand. For automatic sync, add a
+   systemd timer.
+ ℹ Set the OAuth consent screen to "In production", otherwise the token can
+   expire after 7 days (invalid_grant).
+
+ Read-only: this tool changes nothing.
+
+================================================================================
+# scenario: token_missing    (exit code 1)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Status: PROBLEM  (Problem)
+
+ CLOUD                                    COMPUTER
+ gdrive (Google Drive, own Client ID)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ✔
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ✔
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ✔
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ✔
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ✔
+
+ Method        : bisync (two-way)
+ Timer         : enabled, next 16:43, every 15 min
+ Last sync     : success
+ Own Client ID : yes
+
+ WARNINGS
+ ✘ Not authorised: no token for gdrive
+   → What to do: Run: rclone config reconnect gdrive:
+ ℹ Set the OAuth consent screen to "In production", otherwise the token can
+   expire after 7 days (invalid_grant).
+
+ Read-only: this tool changes nothing.

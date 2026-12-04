@@ -1,0 +1,23 @@
+Package: rclone-report
+Version: @VERSION@
+Architecture: all
+Section: utils
+Priority: optional
+Maintainer: @MAINTAINER@
+Installed-Size: @INSTALLED_SIZE@
+Depends: python3 (>= 3.9)
+Recommends: python3-gi, gir1.2-gtk-3.0
+Suggests: rclone
+Homepage: @HOMEPAGE@
+Description: read-only overview of how rclone is connected
+ rclone-report shows, in one command, how rclone is set up on a Linux
+ computer: which cloud folders are synced with which local folders
+ (bisync, sync, copy, move, mount), the systemd timer, the last run,
+ and whether Google Drive uses your own Client ID.
+ .
+ It only reads: it never changes files, accounts, rclone settings or
+ systemd units, never prints secrets, and does not use the network
+ unless --online is given. It works in the terminal and, when GTK 3
+ is installed, also in a small window (rclone-report --gui).
+ .
+ Built with the help of Claude Code (Anthropic).

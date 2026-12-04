@@ -1,0 +1,413 @@
+================================================================================
+# scenario: all_good_5_pairs    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Holat: OK  (Hammasi joyida)
+
+ BULUTDA                                  KOMPYUTERDA
+ gdrive (Google Drive, şaxsiy Client ID)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ✔
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ✔
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ✔
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ✔
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ✔
+
+ Usul              : bisync (ikki tomonlama)
+ Timer             : yoqilgan, keyingisi 16:43, har 15 daqiqa
+ Oxirgi sinxronlaş : muvaffaqiyatli
+ Şaxsiy Client ID  : ha
+
+ Faqat öqiydi: bu dastur heç narsani özgartirmaydi.
+
+================================================================================
+# scenario: cron_only    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Holat: OK  (Hammasi joyida)
+
+ BULUTDA     KOMPYUTERDA
+ gdrive (Google Drive, şaxsiy Client ID)
+  └ Docs  ⇄  ~/Documents  ✔
+
+ Usul              : bisync (ikki tomonlama)
+ Timer             : cron: */30 * * * *, har 30 daqiqa
+ Oxirgi sinxronlaş : noma'lum
+ Şaxsiy Client ID  : ha
+
+ Faqat öqiydi: bu dastur heç narsani özgartirmaydi.
+
+================================================================================
+# scenario: crypt_alias    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Holat: OK  (Hammasi joyida)
+
+ BULUTDA                          KOMPYUTERDA
+ gdrive (Google Drive, şaxsiy Client ID)
+  └ Linux_Kompyuter/Documents  ⇄  ~/Documents  ✔
+ safe (crypt, asosi: gdrive:enc)
+  └ heç bir sinxron vazifa işlatmaydi
+ docs (alias, asosi: gdrive:Linux_Kompyuter/Documents)
+  └ heç bir sinxron vazifa işlatmaydi
+
+ Usul              : bisync (ikki tomonlama)
+ Timer             : yoqilgan, keyingisi 16:43, har 15 daqiqa
+ Oxirgi sinxronlaş : muvaffaqiyatli
+ Şaxsiy Client ID  : ha
+
+ Faqat öqiydi: bu dastur heç narsani özgartirmaydi.
+
+================================================================================
+# scenario: empty_config    (exit code 2)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Holat: NOT CONNECTED  (Ulanmagan)
+
+ Hali bulut ulanmagan
+   rclone sozlamasida hali bulut yöq
+
+ Keyingi qadamlar:
+  1. rclone örnating: sudo apt install rclone
+  2. Google uçun şaxsiy Client ID va Secret yarating: https://rclone.org/drive/#making-your-own-client-id
+  3. Bulutni ulang: rclone config
+
+================================================================================
+# scenario: encrypted_config    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Holat: WARN  (E'tibor beriş kerak)
+
+ BULUTDA                                  KOMPYUTERDA
+ gdrive (noma'lum)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ✔
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ✔
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ✔
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ✔
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ✔
+
+ Usul              : bisync (ikki tomonlama)
+ Timer             : yoqilgan, keyingisi 16:43, har 15 daqiqa
+ Oxirgi sinxronlaş : muvaffaqiyatli
+
+ OGOHLANTIRIŞLAR
+ ⚠ rclone sozlamasi şifrlangan (parol bilan himoyalangan), şuning uçun bulutlar
+   röyxatini öqib bölmaydi. Sinxron vazifalari baribir körsatiladi.
+
+ Faqat öqiydi: bu dastur heç narsani özgartirmaydi.
+
+================================================================================
+# scenario: first_resync_missing    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Holat: WARN  (E'tibor beriş kerak)
+
+ BULUTDA                                  KOMPYUTERDA
+ gdrive (Google Drive, şaxsiy Client ID)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ⚠
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ⚠
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ⚠
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ⚠
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ⚠
+
+ Usul              : bisync (ikki tomonlama)
+ Timer             : yoqilgan, keyingisi 16:43, har 15 daqiqa
+ Oxirgi sinxronlaş : muvaffaqiyatli
+ Şaxsiy Client ID  : ha
+
+ OGOHLANTIRIŞLAR
+ ⚠ Birinçi sinxronlaş (--resync) hali qilinmagan
+   → Nima qiliş kerak: bisync buyruğini bir marta qölda --resync bilan işga
+   tuşiring.
+ ℹ OAuth consent screen "In production" holatida bölsin, aks holda token 7
+   kundan keyin eskiradi (invalid_grant).
+
+ Faqat öqiydi: bu dastur heç narsani özgartirmaydi.
+
+================================================================================
+# scenario: invalid_grant    (exit code 1)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Holat: PROBLEM  (Muammo bor)
+
+ BULUTDA                                  KOMPYUTERDA
+ gdrive (Google Drive, şaxsiy Client ID)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ✔
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ✔
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ✔
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ✔
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ✔
+
+ Usul              : bisync (ikki tomonlama)
+ Timer             : yoqilgan, keyingisi 16:43, har 15 daqiqa
+ Oxirgi sinxronlaş : muvaffaqiyatsiz
+ Şaxsiy Client ID  : ha
+
+ OGOHLANTIRIŞLAR
+ ✘ Oxirgi sinxronlaş muvaffaqiyatsiz tugadi
+     Failed to create file system for "gdrive:": couldn't fetch token: invalid…
+ ✘ Token eskirgan yoki bekor qilingan (invalid_grant).
+   → Nima qiliş kerak: Buyruqni işga tuşiring: rclone config reconnect gdrive:
+ ℹ OAuth consent screen "In production" holatida bölsin, aks holda token 7
+   kundan keyin eskiradi (invalid_grant).
+
+ Faqat öqiydi: bu dastur heç narsani özgartirmaydi.
+
+================================================================================
+# scenario: local_folder_missing    (exit code 1)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Holat: PROBLEM  (Muammo bor)
+
+ BULUTDA                                  KOMPYUTERDA
+ gdrive (Google Drive, şaxsiy Client ID)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ✔
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ✔
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ✘
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ✔
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ✔
+
+ Usul              : bisync (ikki tomonlama)
+ Timer             : yoqilgan, keyingisi 16:43, har 15 daqiqa
+ Oxirgi sinxronlaş : muvaffaqiyatli
+ Şaxsiy Client ID  : ha
+
+ OGOHLANTIRIŞLAR
+ ✘ Kompyuterdagi papka yöq: ~/Videos
+   → Nima qiliş kerak: Papkani yarating yoki sinxron vazifasidagi yölni
+   tuzating.
+ ℹ OAuth consent screen "In production" holatida bölsin, aks holda token 7
+   kundan keyin eskiradi (invalid_grant).
+
+ Faqat öqiydi: bu dastur heç narsani özgartirmaydi.
+
+================================================================================
+# scenario: long_paths    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Holat: OK  (Hammasi joyida)
+
+ BULUTDA                                   KOMPYUTERDA
+ gdrive (Google Drive, şaxsiy Client ID)
+  └ …/Contracts_and_Invoices            ⇄  …/Contracts_and_Invoices            ✔
+
+ Usul              : bisync (ikki tomonlama)
+ Timer             : yoqilgan, keyingisi 17:00, har 1 soat
+ Oxirgi sinxronlaş : muvaffaqiyatli
+ Şaxsiy Client ID  : ha
+
+ Faqat öqiydi: bu dastur heç narsani özgartirmaydi.
+
+================================================================================
+# scenario: no_config    (exit code 2)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Holat: NOT CONNECTED  (Ulanmagan)
+
+ Hali bulut ulanmagan
+   rclone sozlama fayli topilmadi
+
+ Keyingi qadamlar:
+  1. rclone örnating: sudo apt install rclone
+  2. Google uçun şaxsiy Client ID va Secret yarating: https://rclone.org/drive/#making-your-own-client-id
+  3. Bulutni ulang: rclone config
+
+================================================================================
+# scenario: one_pair    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Holat: OK  (Hammasi joyida)
+
+ BULUTDA                          KOMPYUTERDA
+ gdrive (Google Drive, şaxsiy Client ID)
+  └ Linux_Kompyuter/Documents  ⇄  ~/Documents  ✔
+
+ Usul              : bisync (ikki tomonlama)
+ Timer             : yoqilgan, keyingisi 16:43, har 15 daqiqa
+ Oxirgi sinxronlaş : muvaffaqiyatli
+ Şaxsiy Client ID  : ha
+
+ Faqat öqiydi: bu dastur heç narsani özgartirmaydi.
+
+================================================================================
+# scenario: rclone_missing    (exit code 2)
+================================================================================
+ RCLONE REPORT                                                            Linux
+ Holat: PROBLEM  (Muammo bor)
+
+ ✘ rclone örnatilmagan
+   → Örnatiş: sudo apt install rclone  (yoki https://rclone.org/install/)
+
+ Keyingi qadamlar:
+  1. rclone örnating: sudo apt install rclone
+  2. Google uçun şaxsiy Client ID va Secret yarating: https://rclone.org/drive/#making-your-own-client-id
+  3. Bulutni ulang: rclone config
+
+================================================================================
+# scenario: safety_abort    (exit code 1)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Holat: PROBLEM  (Muammo bor)
+
+ BULUTDA                                  KOMPYUTERDA
+ gdrive (Google Drive, şaxsiy Client ID)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ✔
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ✔
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ✔
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ✔
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ✔
+
+ Usul              : bisync (ikki tomonlama)
+ Timer             : yoqilgan, keyingisi 16:43, har 15 daqiqa
+ Oxirgi sinxronlaş : muvaffaqiyatsiz
+ Şaxsiy Client ID  : ha
+
+ OGOHLANTIRIŞLAR
+ ✘ Oxirgi sinxronlaş muvaffaqiyatsiz tugadi
+     ERROR : Safety abort: too many deletes (>50%, 120 of 200)
+ ✘ bisync fayllaringizni himoya qiliş uçun özini töxtatdi (juda köp öçiriş).
+   → Nima qiliş kerak: Nima öçirilganini tekşiring, keyin bisync buyruğini bir
+   marta qölda --resync bilan işga tuşiring.
+ ℹ OAuth consent screen "In production" holatida bölsin, aks holda token 7
+   kundan keyin eskiradi (invalid_grant).
+
+ Faqat öqiydi: bu dastur heç narsani özgartirmaydi.
+
+================================================================================
+# scenario: shared_client_id    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Holat: WARN  (E'tibor beriş kerak)
+
+ BULUTDA                                  KOMPYUTERDA
+ gdrive (Google Drive, umumiy rclone kaliti)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ✔
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ✔
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ✔
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ✔
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ✔
+
+ Usul              : bisync (ikki tomonlama)
+ Timer             : yoqilgan, keyingisi 16:43, har 15 daqiqa
+ Oxirgi sinxronlaş : muvaffaqiyatli
+ Şaxsiy Client ID  : yöq
+
+ OGOHLANTIRIŞLAR
+ ⚠ Şaxsiy Client ID topilmadi. Umumiy kalit sekin bölişi mumkin.
+   → Nima qiliş kerak: Özingizning Client ID va Secret kalitingizni yarating:
+   https://rclone.org/drive/#making-your-own-client-id
+
+ Faqat öqiydi: bu dastur heç narsani özgartirmaydi.
+
+================================================================================
+# scenario: sync_copy_mount    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Holat: OK  (Hammasi joyida)
+
+ BULUTDA       KOMPYUTERDA
+ gdrive (Google Drive, şaxsiy Client ID)
+  ├ /       →  ~/mnt/gdrive  ✔
+  └ Music   →  ~/Music       ✔
+ db (Dropbox)
+  └ Backup  ←  ~/Backup      ✔
+
+ • backup.service  (systemd, foydalanuvçi)
+ Usul              : copy (bir tomonlama, öçirmaydi)
+ Timer             : yoqilgan, keyingisi 12-05 00:00, har 1 kun
+ Oxirgi sinxronlaş : muvaffaqiyatli
+
+ • gmount.service  (systemd, foydalanuvçi)
+ Usul             : mount (bulut papka sifatida)
+ Timer            : hozir ulangan
+ Şaxsiy Client ID : ha
+
+ • music.service  (systemd, foydalanuvçi)
+ Usul              : sync (bir tomonlama)
+ Timer             : yoqilgan, keyingisi 17:00, har 1 soat
+ Oxirgi sinxronlaş : muvaffaqiyatli
+ Şaxsiy Client ID  : ha
+
+ Faqat öqiydi: bu dastur heç narsani özgartirmaydi.
+
+================================================================================
+# scenario: timer_disabled    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Holat: WARN  (E'tibor beriş kerak)
+
+ BULUTDA                                  KOMPYUTERDA
+ gdrive (Google Drive, şaxsiy Client ID)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ✔
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ✔
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ✔
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ✔
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ✔
+
+ Usul              : bisync (ikki tomonlama)
+ Timer             : öçirilgan, har 15 daqiqa
+ Oxirgi sinxronlaş : muvaffaqiyatli
+ Şaxsiy Client ID  : ha
+
+ OGOHLANTIRIŞLAR
+ ⚠ Timer bor, lekin öçirilgan.
+   → Nima qiliş kerak: Yoqiş: systemctl --user enable --now rclone-bisync.timer
+ ℹ OAuth consent screen "In production" holatida bölsin, aks holda token 7
+   kundan keyin eskiradi (invalid_grant).
+
+ Faqat öqiydi: bu dastur heç narsani özgartirmaydi.
+
+================================================================================
+# scenario: timer_missing    (exit code 0)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Holat: WARN  (E'tibor beriş kerak)
+
+ BULUTDA                                  KOMPYUTERDA
+ gdrive (Google Drive, şaxsiy Client ID)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ✔
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ✔
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ✔
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ✔
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ✔
+
+ Usul              : bisync (ikki tomonlama)
+ Timer             : Avtomatik sinxron yöq, faqat qölda
+ Oxirgi sinxronlaş : muvaffaqiyatli
+ Şaxsiy Client ID  : ha
+
+ OGOHLANTIRIŞLAR
+ ⚠ Timer yöq: fayllar faqat siz buyruqni özingiz işga tuşirganingizda
+   sinxronlanadi.
+   → Nima qiliş kerak: Qölda sinxronlasangiz, bu normal holat. Avtomatik sinxron
+   uçun systemd timer qöşing.
+ ℹ OAuth consent screen "In production" holatida bölsin, aks holda token 7
+   kundan keyin eskiradi (invalid_grant).
+
+ Faqat öqiydi: bu dastur heç narsani özgartirmaydi.
+
+================================================================================
+# scenario: token_missing    (exit code 1)
+================================================================================
+ RCLONE REPORT                                            rclone 1.68.2 · Linux
+ Holat: PROBLEM  (Muammo bor)
+
+ BULUTDA                                  KOMPYUTERDA
+ gdrive (Google Drive, şaxsiy Client ID)
+  ├ Linux_Kompyuter/Documents          ⇄  ~/Documents                  ✔
+  ├ Linux_Kompyuter/Pictures           ⇄  ~/Pictures                   ✔
+  ├ Linux_Kompyuter/Videos             ⇄  ~/Videos                     ✔
+  ├ Linux_Kompyuter/Kerakli_hujjatlar  ⇄  ~/Kerakli_hujjatlar          ✔
+  └ Linux_Kompyuter/Kerakli_buyruqlar  ⇄  ~/Desktop/Kerakli_buyruqlar  ✔
+
+ Usul              : bisync (ikki tomonlama)
+ Timer             : yoqilgan, keyingisi 16:43, har 15 daqiqa
+ Oxirgi sinxronlaş : muvaffaqiyatli
+ Şaxsiy Client ID  : ha
+
+ OGOHLANTIRIŞLAR
+ ✘ gdrive uçun ruxsat berilmagan (token yöq)
+   → Nima qiliş kerak: Buyruqni işga tuşiring: rclone config reconnect gdrive:
+ ℹ OAuth consent screen "In production" holatida bölsin, aks holda token 7
+   kundan keyin eskiradi (invalid_grant).
+
+ Faqat öqiydi: bu dastur heç narsani özgartirmaydi.

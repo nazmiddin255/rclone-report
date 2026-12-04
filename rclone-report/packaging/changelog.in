@@ -1,0 +1,8 @@
+rclone-report (@VERSION@) unstable; urgency=medium
+
+  * Initial release.
+  * Terminal report, --json, --ascii, --no-color, --lang uz|en, --online.
+  * GTK 3 window (--gui) with the same data as the terminal.
+  * Read-only: no writes, no secrets, no network by default.
+
+ -- @MAINTAINER@  @RFC_DATE@

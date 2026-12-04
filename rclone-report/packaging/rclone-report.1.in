@@ -1,0 +1,97 @@
+.\" -*- coding: UTF-8 -*-
+.TH RCLONE-REPORT 1 "@DATE@" "rclone-report @VERSION@" "User Commands"
+.SH NAME
+rclone-report \- read-only overview of how rclone is connected
+.SH SYNOPSIS
+.B rclone-report
+.RB [ \-\-gui ]
+.RB [ \-\-no\-color ]
+.RB [ \-\-ascii ]
+.RB [ \-\-json ]
+.RB [ \-\-online ]
+.RB [ \-\-lang " uz|en]"
+.RB [ \-\-version ]
+.RB [ \-\-help ]
+.SH DESCRIPTION
+.B rclone-report
+shows how rclone is set up on this computer: the clouds (remotes) in the
+rclone config, which cloud folders are synced with which local folders
+(bisync, sync, copy, move, mount), the systemd timer, the last run, and
+whether Google Drive uses your own Client ID.
+.PP
+It only reads. It never changes files, accounts, rclone settings or
+systemd units, never prints secrets (tokens, client secrets, passwords),
+and does not use the network unless
+.B \-\-online
+is given.
+.SH OPTIONS
+.TP
+.B \-\-gui
+Show the same report in a small window (needs python3-gi and GTK 3).
+Without GTK, a short message is printed and the terminal report is shown.
+.TP
+.B \-\-no\-color
+Plain text without colours. Colours are also off when the output is not a
+terminal or when NO_COLOR is set.
+.TP
+.B \-\-ascii
+Use only ASCII characters. Used automatically when the terminal is not UTF-8.
+.TP
+.B \-\-json
+Print the data as JSON (no secrets).
+.TP
+.B \-\-online
+Also check that each cloud folder exists, with the read-only command
+.BR "rclone lsd REMOTE:PATH \-\-max\-depth 0" .
+The exact commands are printed before they run.
+.TP
+.BR \-\-lang " uz|en"
+Language. Default: RCLONE_REPORT_LANG, then the locale.
+.TP
+.B \-\-version
+Print the version and exit.
+.SH EXIT STATUS
+.TP
+.B 0
+OK or WARN.
+.TP
+.B 1
+PROBLEM (for example the last sync failed).
+.TP
+.B 2
+Not connected, or rclone is not installed.
+.SH ENVIRONMENT
+.TP
+.B RCLONE_CONFIG
+rclone config file to read (otherwise asks rclone config file).
+.TP
+.B RCLONE_REPORT_LANG
+uz or en.
+.TP
+.B NO_COLOR
+Disable colours.
+.SH FILES
+.TP
+.I ~/.config/rclone/rclone.conf
+Read with a small built-in parser; only the remote name, type and yes/no
+facts are kept.
+.TP
+.I ~/.config/systemd/user/
+User units and timers that run rclone.
+.TP
+.I ~/.cache/rclone/bisync/
+Only file names are read, to see whether the first bisync \-\-resync was done.
+.SH ÖZBEKÇA
+.B rclone-report
+rclone kompyuterga qanday ulanganini bitta buyruq bilan körsatadi: qaysi
+bulut papkasi qaysi kompyuter papkasi bilan sinxronlanadi, timer, oxirgi
+sinxronlaş va şaxsiy Client ID bor\-yöqligi.
+.PP
+Dastur faqat öqiydi: heç narsani özgartirmaydi, sirlarni (token, secret,
+parol) körsatmaydi va
+.B \-\-online
+berilmasa internetga çiqmaydi. Oyna uçun:
+.BR "rclone-report \-\-gui" .
+.SH SEE ALSO
+.BR rclone (1),
+.BR systemctl (1)

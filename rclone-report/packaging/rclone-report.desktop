@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Rclone report
+Comment=Shows how rclone is connected (read-only)
+Comment[uz]=Rclone ulanişini körsatadi (faqat köriş)
+Exec=rclone-report --gui
+Icon=rclone-report
+Terminal=false
+Categories=Utility;System;
+StartupWMClass=rclone-report
+Keywords=rclone;cloud;sync;drive;report;

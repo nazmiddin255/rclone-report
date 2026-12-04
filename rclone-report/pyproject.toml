@@ -1,0 +1,10 @@
+[project]
+name = "rclone-report"
+version = "1.0.0"
+description = "Read-only overview of how rclone is connected on Linux"
+license = "MIT"
+requires-python = ">=3.9"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
